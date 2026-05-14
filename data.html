@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutz | T. Schenkel GmbH - Sanitär & Heizung Meisterschwanden</title>
+    <meta name="description" content="Datenschutzerklärung der T. Schenkel GmbH – Informationen zur Verarbeitung Ihrer personenbezogenen Daten gemäss DSGVO und schweizerischem Datenschutzrecht.">
+
+    <!-- Fonts (identical to main site) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Manrope:wght@200;400;700&display=swap" rel="stylesheet">
+
+    <!-- Libraries (GSAP + Tailwind) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* --- Same custom properties & global styles as index.html --- */
+        :root {
+            --gold: #D4AF37;
+            --gold-hover: #F9E076;
+            --dark-navy: #0A0F1A;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-navy);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .nav-logo {
+            font-family: 'Manrope', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .text-gold { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+
+        /* Custom Scrollbar (matching index) */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-navy); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* Reveal animation (same as main) */
+        .reveal { opacity: 0; transform: translateY(30px); }
+
+        /* Nav link underline (same) */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link.active { color: var(--gold); }
+        .nav-link.active::after { width: 100%; background-color: var(--gold); }
+
+        /* Data protection specific - legal text styles */
+        .legal-section {
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.2s;
+        }
+        .legal-section:hover {
+            border-left-color: var(--gold);
+        }
+        .legal-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .legal-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .legal-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ========== NAVIGATION (IDENTICAL TO OTHER PAGES) ========== -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10 px-6 py-4 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gold rounded-full flex items-center justify-center font-bold text-dark-navy text-lg shadow-lg shadow-gold/20">TS</div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold uppercase leading-none">T. Schenkel</span>
+                    <span class="text-[8px] uppercase tracking-[0.2em] text-gold font-bold">Sanitär • Heizung</span>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-widest uppercase">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Leistungen</a>
+                <a href="references.html" class="nav-link">Referenzen</a>
+                <a href="about.html" class="nav-link">Über Uns</a>
+                <a href="contact.html" class="nav-link">Kontakt</a>
+                <a href="imprint.html" class="nav-link">Impressum</a>
+                <a href="privacy.html" class="nav-link active">Datenschutz</a>
+            </div>
+
+            <a href="tel:0796191819" class="bg-white/10 hover:bg-white/20 text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] transition-all">
+                079 619 18 19
+            </a>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION (COMPACT, CONSISTENT) ========== -->
+    <header class="pt-40 pb-16 px-6 bg-gradient-to-b from-white/[0.02] to-transparent">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl reveal">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="h-[1px] w-12 bg-gold"></span>
+                    <span class="text-gold font-bold uppercase tracking-[0.3em] text-xs">Datenschutz</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] mb-6">
+                    Datenschutz­erklärung
+                </h1>
+                <p class="text-xl text-white/60 leading-relaxed">
+                    Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Nachfolgend informieren wir Sie über die Erhebung, Verarbeitung und Nutzung Ihrer Daten.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== DATA PROTECTION CONTENT (GLASS CARDS) ========== -->
+    <section class="py-12 px-6">
+        <div class="max-w-4xl mx-auto space-y-8">
+            
+            <!-- Verantwortlicher / Kontakt -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    Verantwortliche Stelle
+                </h2>
+                <div class="space-y-4 text-white/70 leading-relaxed">
+                    <p><strong class="text-white font-semibold">T. Schenkel GmbH</strong><br>
+                    Starenweg 1<br>
+                    5616 Meisterschwanden<br>
+                    Schweiz</p>
+                    <p>Telefon: <a href="tel:0796191819" class="text-gold hover:underline">079 619 18 19</a><br>
+                    E-Mail: <a href="mailto:t.schenkel@bluewin.ch" class="text-gold hover:underline break-all">t.schenkel@bluewin.ch</a></p>
+                    <p>Geschäftsführer: Thomas Schenkel</p>
+                </div>
+            </div>
+
+            <!-- Allgemeine Hinweise -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Allgemeine Hinweise
+                </h2>
+                <p class="text-white/70 text-sm leading-relaxed mb-4">
+                    Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können. Ausführliche Informationen zum Thema Datenschutz entnehmen Sie unserer unter diesem Text aufgeführten Datenschutzerklärung.
+                </p>
+                <p class="text-white/70 text-sm leading-relaxed">
+                    Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Impressum dieser Website entnehmen.
+                </p>
+            </div>
+
+            <!-- Datenerfassung auf dieser Website -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Datenerfassung auf dieser Website
+                </h2>
+                <div class="space-y-5">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Server-Log-Dateien</h3>
+                        <p class="text-white/70 text-sm leading-relaxed">Der Provider der Seiten erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:</p>
+                        <ul class="legal-list text-white/60 text-sm mt-2 space-y-1">
+                            <li>Browsertyp und Browserversion</li>
+                            <li>verwendetes Betriebssystem</li>
+                            <li>Referrer URL</li>
+                            <li>Hostname des zugreifenden Rechners</li>
+                            <li>Uhrzeit der Serveranfrage</li>
+                            <li>IP-Adresse (anonymisiert)</li>
+                        </ul>
+                        <p class="text-white/70 text-sm leading-relaxed mt-2">Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen. Grundlage für die Datenverarbeitung ist Art. 6 Abs. 1 lit. f DSGVO, der die Verarbeitung von Daten zur Erfüllung eines Vertrags oder vorvertraglicher Massnahmen erlaubt.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Kontaktformular</h3>
+                        <p class="text-white/70 text-sm leading-relaxed">Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Formular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
+                        <p class="text-white/70 text-sm leading-relaxed mt-2">Die Verarbeitung der in das Kontaktformular eingegebenen Daten erfolgt somit ausschliesslich auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können diese Einwilligung jederzeit widerrufen. Dazu reicht eine formlose Mitteilung per E-Mail an uns. Die Rechtmässigkeit der bis zum Widerruf erfolgten Datenverarbeitungsvorgänge bleibt vom Widerruf unberührt.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zweck der Datenverarbeitung / Rechtsgrundlagen -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Zweck & Rechtsgrundlagen
+                </h2>
+                <p class="text-white/70 text-sm leading-relaxed mb-3">Wir verarbeiten personenbezogene Daten zu folgenden Zwecken:</p>
+                <ul class="legal-list text-white/60 text-sm space-y-1 mb-4">
+                    <li>Bereitstellung dieser Website und ihrer Funktionen</li>
+                    <li>Beantwortung von Kontaktanfragen und Kommunikation mit Kunden</li>
+                    <li>Abwicklung von Aufträgen und Erbringung unserer Dienstleistungen (Sanitär, Heizung, Service)</li>
+                    <li>Erfüllung gesetzlicher Aufbewahrungspflichten</li>
+                </ul>
+                <p class="text-white/70 text-sm leading-relaxed">Rechtsgrundlagen für die Verarbeitung sind Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung), lit. c (rechtliche Verpflichtung) sowie lit. f (berechtigtes Interesse, z.B. IT-Sicherheit).</p>
+            </div>
+
+            <!-- Ihre Rechte (DSGVO) -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    Ihre Rechte
+                </h2>
+                <div class="space-y-3 text-white/70 text-sm leading-relaxed">
+                    <p>Sie haben jederzeit das Recht auf:</p>
+                    <ul class="legal-list text-white/60 text-sm space-y-1">
+                        <li><strong>Auskunft</strong> über Ihre bei uns gespeicherten personenbezogenen Daten</li>
+                        <li><strong>Berichtigung</strong> unrichtiger Daten</li>
+                        <li><strong>Löschung</strong> Ihrer Daten, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen</li>
+                        <li><strong>Einschränkung der Verarbeitung</strong> (z.B. bei streitiger Richtigkeit)</li>
+                        <li><strong>Datenübertragbarkeit</strong> (Erhalt Ihrer Daten in einem maschinenlesbaren Format)</li>
+                        <li><strong>Widerspruch</strong> gegen die Verarbeitung, die auf berechtigtem Interesse beruht</li>
+                    </ul>
+                    <p>Wenn Sie eine Einwilligung erteilt haben, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen. Für die Ausübung Ihrer Rechte genügt eine Nachricht an die oben genannte E-Mail-Adresse. Sie haben zudem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (z.B. der Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten EDÖB in der Schweiz).</p>
+                </div>
+            </div>
+
+            <!-- Dauer der Speicherung -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Speicherdauer
+                </h2>
+                <p class="text-white/70 text-sm leading-relaxed">
+                    Personenbezogene Daten, die uns im Rahmen von Kontaktanfragen oder Aufträgen überlassen werden, speichern wir nur so lange, wie es für die Erfüllung des Zwecks erforderlich ist oder gesetzliche Aufbewahrungsfristen (z.B. handels- und steuerrechtliche Aufbewahrungspflichten von 10 Jahren) bestehen. Nach Wegfall des Zwecks bzw. Ablauf der Fristen werden die Daten routinemässig gelöscht.
+                </p>
+            </div>
+
+            <!-- SSL / TLS Verschlüsselung -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    Sicherheit & Verschlüsselung
+                </h2>
+                <p class="text-white/70 text-sm leading-relaxed">
+                    Diese Website nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte, wie zum Beispiel Anfragen, die Sie an uns als Seitenbetreiber senden, eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers von "http://" auf "https://" wechselt und an einem Schloss-Symbol in Ihrer Browserzeile. Wenn die SSL- bzw. TLS-Verschlüsselung aktiviert ist, können die Daten, die Sie an uns übermitteln, nicht von Dritten mitgelesen werden.
+                </p>
+            </div>
+
+            <!-- Änderungen dieser Datenschutzerklärung -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Aktualität & Änderungen
+                </h2>
+                <p class="text-white/70 text-sm leading-relaxed">
+                    Diese Datenschutzerklärung ist aktuell gültig und hat den Stand Mai 2024. Durch die Weiterentwicklung unserer Website oder aufgrund geänderter gesetzlicher beziehungsweise behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung zu ändern. Die jeweils aktuelle Datenschutzerklärung kann jederzeit auf dieser Website von Ihnen abgerufen und ausgedruckt werden.
+                </p>
+            </div>
+
+            <!-- Hinweis auf externe Dienste (keine aktiven Tracking-Dienste) -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                    Externe Dienste & Links
+                </h2>
+                <p class="text-white/70 text-sm leading-relaxed">
+                    Diese Website verwendet keine aktiven Tracking- oder Analyse-Dienste wie Google Analytics oder Facebook Pixel. Es werden lediglich eingebettete Karten (Google Maps) sowie Schriftarten von Google Fonts genutzt. Beim Aufruf dieser externen Inhalte können Verbindungen zu den Servern der Anbieter hergestellt werden, wobei technisch bedingt IP-Adressen und Browserinformationen übermittelt werden. Wir haben keinen Einfluss auf den Umfang der Daten, die der jeweilige Anbieter erhebt. Weitere Informationen finden Sie in den Datenschutzerklärungen von Google.
+                </p>
+                <p class="text-white/70 text-sm leading-relaxed mt-3">
+                    Auf unserer Website finden Sie Links zu externen Websites Dritter (z.B. Google Maps). Auf deren Inhalte und Datenschutzpraktiken haben wir keinen Einfluss. Bitte informieren Sie sich direkt bei den jeweiligen Anbietern.
+                </p>
+            </div>
+
+            <!-- Abschluss -->
+            <div class="text-center text-white/30 text-[10px] uppercase tracking-widest mt-8 reveal">
+                <p>© 2024 T. Schenkel GmbH – Datenschutzerklärung nach EU-DSGVO & Schweizer DSG.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STICKY EMERGENCY BUTTON (SAME AS INDEX) ========== -->
+    <a href="tel:0796191819" class="fixed bottom-8 right-8 z-40 bg-red-600 hover:bg-red-500 text-white p-4 rounded-full shadow-2xl flex items-center gap-3 pr-6 transition-all scale-100 hover:scale-105 active:scale-95 group">
+        <span class="flex h-3 w-3 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+        </span>
+        <span class="font-bold uppercase text-xs tracking-widest">Notfall Service</span>
+    </a>
+
+    <!-- ========== FOOTER (IDENTICAL TO OTHER PAGES) ========== -->
+    <footer class="py-20 px-6 border-t border-white/10 mt-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center font-bold text-white/50">TS</div>
+                <p class="text-sm text-white/40">&copy; 2024 T. Schenkel GmbH. Alle Rechte vorbehalten.</p>
+            </div>
+            <div class="flex gap-8 text-[10px] uppercase tracking-widest font-bold text-white/30">
+                <a href="index.html" class="hover:text-gold transition-colors">Home</a>
+                <a href="services.html" class="hover:text-gold transition-colors">Leistungen</a>
+                <a href="references.html" class="hover:text-gold transition-colors">Referenzen</a>
+                <a href="about.html" class="hover:text-gold transition-colors">Über uns</a>
+                <a href="contact.html" class="hover:text-gold transition-colors">Kontakt</a>
+                <a href="imprint.html" class="hover:text-gold transition-colors">Impressum</a>
+                <a href="privacy.html" class="text-gold">Datenschutz</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS (GSAP REVEAL + NAVBAR SCROLL) ========== -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.onload = function() {
+            // Navbar shrink effect
+            ScrollTrigger.create({
+                start: 'top -50',
+                onUpdate: (self) => {
+                    const nav = document.getElementById('navbar');
+                    if (self.direction === 1 && self.scrollY > 50) {
+                        nav.style.padding = '0.75rem 1.5rem';
+                        nav.classList.add('shadow-2xl');
+                    } else {
+                        nav.style.padding = '1rem 1.5rem';
+                        nav.classList.remove('shadow-2xl');
+                    }
+                }
+            });
+
+            // Reveal animations for all sections
+            gsap.utils.toArray('.reveal').forEach((elem) => {
+                gsap.to(elem, {
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+            });
+        };
+    </script>
+</body>
+</html>

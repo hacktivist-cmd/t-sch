@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T. Schenkel GmbH | Sanitär - Heizung - Service</title>
+    <meta name="description" content="T. Schenkel GmbH - Ihr Experte für Sanitär und Heizung in Meisterschwanden. Professioneller Service und erstklassige Handwerkskunst im Seetal.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Manrope:wght@200;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-hover: #F9E076;
+            --dark-navy: #0A0F1A;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-navy);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .nav-logo {
+            font-family: 'Manrope', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .text-gold { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-navy); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(30px); }
+        
+        .hero-parallax {
+            background: linear-gradient(rgba(10, 15, 26, 0.7), rgba(10, 15, 26, 0.95)), 
+                        url('https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .btn-luxury {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            overflow: hidden;
+        }
+        .btn-luxury:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            display: none;
+            opacity: 0;
+            z-index: 100;
+        }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        input, select, textarea {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            border-radius: 8px !important;
+        }
+
+        .service-card-img {
+            transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .group:hover .service-card-img {
+            transform: scale(1.1);
+        }
+
+        .faq-item.active .faq-content { display: block; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); color: var(--gold); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10 px-6 py-4 transition-all duration-500" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-gold rounded-full flex items-center justify-center font-bold text-dark-navy text-xl shadow-lg shadow-gold/20">TS</div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-tighter uppercase leading-none">T. Schenkel <span class="font-light text-white/70">GmbH</span></span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-bold">Sanitär • Heizung • Service</span>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide uppercase text-white/80">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="service.html" class="nav-link">Leistungen</a>
+                <a href="reference.html" class="nav-link">Referenzen</a>
+                <a href="about.html" class="nav-link">Über Uns</a>
+                <a href="contact.html" class="nav-link">Kontakt</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="tel:0796191819" class="hidden sm:flex items-center gap-2 text-white/90 hover:text-gold transition-colors">
+                    <span class="font-bold">079 619 18 19</span>
+                </a>
+                <button onclick="openModal('quote')" class="bg-gold text-dark-navy px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest btn-luxury">
+                    Offerte
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-parallax min-h-screen flex items-center pt-20 px-6">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="max-w-3xl">
+                <div class="flex items-center gap-3 mb-6 reveal">
+                    <span class="h-[1px] w-12 bg-gold"></span>
+                    <span class="text-gold font-bold uppercase tracking-[0.3em] text-xs">Meisterbetrieb aus Meisterschwanden</span>
+                </div>
+                <h1 class="text-5xl md:text-8xl font-extrabold leading-[1.1] mb-8 reveal">
+                    Präzision in <br><span class="text-white/40 italic">Wasser & Wärme.</span>
+                </h1>
+                <p class="text-xl text-white/60 mb-10 leading-relaxed reveal">
+                    Ihr zuverlässiger Partner für Sanitärinstallationen, Heizungssysteme und prompte Serviceleistungen im Seetal. Seit Jahren stehen wir für Qualität und Schweizer Pünktlichkeit.
+                </p>
+                <div class="flex flex-wrap gap-4 reveal">
+                    <button onclick="openModal('quote')" class="bg-gold text-dark-navy px-8 py-4 rounded-full font-bold uppercase text-sm tracking-widest btn-luxury">
+                        Termin Vereinbaren
+                    </button>
+                    <a href="#services" class="border border-white/20 hover:bg-white/5 px-8 py-4 rounded-full font-bold uppercase text-sm tracking-widest transition-all">
+                        Unsere Leistungen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS / TRUST -->
+    <div class="py-12 border-y border-white/5 bg-black/20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center md:justify-between items-center gap-8">
+            <div class="flex items-center gap-3 reveal">
+                <div class="flex text-gold">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-5 h-5 fill-current opacity-50" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                </div>
+                <span class="font-bold tracking-widest text-sm uppercase">4.5 Sterne Google Rating</span>
+            </div>
+            <span class="text-lg font-bold tracking-widest opacity-40 uppercase reveal">Meisterschwanden & Region</span>
+            <span class="text-lg font-bold tracking-widest opacity-40 uppercase reveal">Notfall Service</span>
+        </div>
+    </div>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                <div class="max-w-2xl">
+                    <h2 class="text-gold uppercase tracking-widest font-bold text-sm mb-4">Leistungsspektrum</h2>
+                    <h3 class="text-4xl md:text-6xl font-extrabold">Exzellente Lösungen. <br>Ohne Kompromisse.</h3>
+                </div>
+                <p class="text-white/50 max-w-sm mb-2">
+                    Unser Anspruch ist höchste Qualität in jedem Detail. Wir planen, realisieren und warten Ihre Anlagen mit Schweizer Präzision.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Sanitär -->
+                <div class="group relative overflow-hidden rounded-[2rem] glass min-h-[450px] flex flex-col justify-end p-10 cursor-pointer reveal" onclick="openModal('service', 'Sanitärinstallationen')">
+                    <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=2000&auto=format&fit=crop" class="service-card-img absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity" alt="Sanitär">
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30">
+                            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        </div>
+                        <h4 class="text-3xl font-bold mb-4">Sanitär</h4>
+                        <p class="text-white/60 mb-6">Von Luxus-Badsanierungen bis hin zu komplexen Wasserleitsystemen für Ein- und Mehrfamilienhäuser.</p>
+                        <span class="inline-block py-2 px-4 rounded-full border border-white/20 text-xs font-bold uppercase tracking-widest hover:bg-gold hover:text-dark-navy transition-all">Details ansehen</span>
+                    </div>
+                </div>
+
+                <!-- Heizung -->
+                <div class="group relative overflow-hidden rounded-[2rem] glass min-h-[450px] flex flex-col justify-end p-10 cursor-pointer reveal" onclick="openModal('service', 'Heizungssysteme')">
+                    <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ecc?q=80&w=2000&auto=format&fit=crop" class="service-card-img absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity" alt="Heizung">
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30">
+                            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.094 9 16.094 9s1.356-2.327 1.563-3.042c.563 1.942 2.343 6.634 0 12.699z"></path></svg>
+                        </div>
+                        <h4 class="text-3xl font-bold mb-4">Heizung</h4>
+                        <p class="text-white/60 mb-6">Zukunftsweisende Wärmeerzeugung: Wärmepumpen, Öl- und Gasheizungen sowie Fussbodenheizungs-Service.</p>
+                        <span class="inline-block py-2 px-4 rounded-full border border-white/20 text-xs font-bold uppercase tracking-widest hover:bg-gold hover:text-dark-navy transition-all">Details ansehen</span>
+                    </div>
+                </div>
+
+                <!-- Service -->
+                <div class="group relative overflow-hidden rounded-[2rem] glass min-h-[450px] flex flex-col justify-end p-10 cursor-pointer reveal" onclick="openModal('service', 'Service & Unterhalt')">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=2000&auto=format&fit=crop" class="service-card-img absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity" alt="Service">
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30">
+                            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h4 class="text-3xl font-bold mb-4">Service</h4>
+                        <p class="text-white/60 mb-6">Präventive Wartung und Soforthilfe im Notfall. Wir halten Ihre Haustechnik rund um die Uhr in Bestform.</p>
+                        <span class="inline-block py-2 px-4 rounded-full border border-white/20 text-xs font-bold uppercase tracking-widest hover:bg-gold hover:text-dark-navy transition-all">Details ansehen</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECENT JOBS GALLERY -->
+    <section id="gallery" class="py-32 bg-black/30 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-gold uppercase tracking-widest font-bold text-sm mb-4">Referenzen</h2>
+                <h3 class="text-4xl md:text-5xl font-extrabold mb-6">Aktuelle Projekte</h3>
+                <div class="w-24 h-1 bg-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="h-64 rounded-2xl overflow-hidden reveal">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700" alt="Job 1">
+                </div>
+                <div class="h-64 rounded-2xl overflow-hidden md:mt-8 reveal">
+                    <img src="https://images.unsplash.com/photo-1607400201585-545b7c2e6dae?auto=format&fit=crop&w=800" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700" alt="Job 2">
+                </div>
+                <div class="h-64 rounded-2xl overflow-hidden reveal">
+                    <img src="https://images.unsplash.com/photo-1521207418485-99c705420785?auto=format&fit=crop&w=800" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700" alt="Job 3">
+                </div>
+                <div class="h-64 rounded-2xl overflow-hidden md:mt-8 reveal">
+                    <img src="https://images.unsplash.com/photo-1620626011761-9963d7521477?auto=format&fit=crop&w=800" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700" alt="Job 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-center text-gold font-bold uppercase tracking-[0.3em] mb-20 text-xs">Stimmen unserer Kunden</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass p-10 rounded-3xl reveal">
+                    <div class="flex text-gold mb-6">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-white/70 italic mb-8">"Sehr professioneller Service. Unsere Heizungssanierung verlief absolut reibungslos. Pünktlich und sauber gearbeitet."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center font-bold">M</div>
+                        <div>
+                            <p class="text-sm font-bold">M. Baumgartner</p>
+                            <p class="text-[10px] uppercase tracking-wider text-white/30">Privatkunde</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass p-10 rounded-3xl reveal md:translate-y-8">
+                    <div class="flex text-gold mb-6">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-white/70 italic mb-8">"T. Schenkel GmbH hat unser Bad komplett neu gestaltet. Das Ergebnis ist fantastisch. Ein lokaler Betrieb, dem man vertrauen kann."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center font-bold">S</div>
+                        <div>
+                            <p class="text-sm font-bold">S. Keller</p>
+                            <p class="text-[10px] uppercase tracking-wider text-white/30">Hauseigentümer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass p-10 rounded-3xl reveal">
+                    <div class="flex text-gold mb-6">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 fill-current opacity-40" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-white/70 italic mb-8">"Schnelle Hilfe am Sonntagabend bei einem Rohrbruch. Sehr dankbar für den unkomplizierten Notfallservice!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center font-bold">R</div>
+                        <div>
+                            <p class="text-sm font-bold">R. Brunner</p>
+                            <p class="text-[10px] uppercase tracking-wider text-white/30">Notfallkunde</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="py-32 bg-white/5 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-gold uppercase tracking-widest font-bold text-sm mb-4">Wissenswertes</h2>
+                <h3 class="text-4xl font-extrabold mb-6">Häufige Fragen</h3>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="faq-item glass rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="w-full p-6 text-left font-bold flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span>Wie schnell sind Sie im Notfall vor Ort?</span>
+                        <svg class="faq-icon w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-white/50 hidden">
+                        In Meisterschwanden und der direkten Umgebung (Seetal) sind wir bei akuten Notfällen in der Regel innerhalb von 30 bis 60 Minuten vor Ort.
+                    </div>
+                </div>
+                <div class="faq-item glass rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="w-full p-6 text-left font-bold flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span>Übernehmen Sie auch kleine Reparaturarbeiten?</span>
+                        <svg class="faq-icon w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-white/50 hidden">
+                        Selbstverständlich. Ob ein tropfender Wasserhahn oder ein verstopfter Abfluss – wir nehmen jeden Auftrag ernst und führen ihn mit der gleichen Sorgfalt aus wie Grossaufsträge.
+                    </div>
+                </div>
+                <div class="faq-item glass rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="w-full p-6 text-left font-bold flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span>Bieten Sie Beratungen für Heizungssanierungen an?</span>
+                        <svg class="faq-icon w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-white/50 hidden">
+                        Ja, wir beraten Sie umfassend zu modernen Heizsystemen wie Wärmepumpen oder Hybridlösungen und helfen Ihnen, die effizienteste Lösung für Ihr Gebäude zu finden.
+                    </div>
+                </div>
+                <div class="faq-item glass rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="w-full p-6 text-left font-bold flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span>Sind Sie auch am Wochenende erreichbar?</span>
+                        <svg class="faq-icon w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-white/50 hidden">
+                        Unser regulärer Betrieb läuft von Montag bis Freitag. Für dringende Notfälle (Wasserrohrbruch, Heizungsausfall im Winter) haben wir jedoch einen Pikett-Service eingerichtet.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-20 px-6 border-t border-white/10" id="contact">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center font-bold text-dark-navy text-sm">TS</div>
+                    <span class="text-lg font-bold tracking-tighter uppercase">T. Schenkel <span class="font-light text-white/70">GmbH</span></span>
+                </div>
+                <p class="text-white/40 max-w-sm mb-8">Ihr Fachmann für Sanitär- und Heizungsanlagen in Meisterschwanden. Wir setzen auf Qualität, Vertrauen und lokale Verbundenheit.</p>
+                <div class="flex gap-6">
+                    <a href="https://maps.google.com/?q=Starenweg+1,+5616+Meisterschwanden" target="_blank" class="text-white/50 hover:text-gold transition-colors font-bold text-sm tracking-widest uppercase">Anfahrt</a>
+                    <a href="tel:0796191819" class="text-white/50 hover:text-gold transition-colors font-bold text-sm tracking-widest uppercase">Anrufen</a>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-gold font-bold text-xs uppercase tracking-widest mb-8">Kontakt</h5>
+                <p class="text-white/60 mb-4 font-medium">Starenweg 1,<br>5616 Meisterschwanden</p>
+                <p class="text-white/60 mb-4 font-bold text-xl">079 619 18 19</p>
+                <p class="text-white/40">t.schenkel@bluewin.ch</p>
+            </div>
+            <div>
+                <h5 class="text-gold font-bold text-xs uppercase tracking-widest mb-8">Rechtliches</h5>
+                <ul class="space-y-4 text-sm text-white/50">
+                    <li><a href="imperium.html" class="hover:text-white transition-colors">Impressum</a></li>
+                    <li><a href="data.html" class="hover:text-white transition-colors">Datenschutz</a></li>
+                    <li><a href="T&C.html" class="hover:text-white transition-colors">AGB</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between text-xs text-white/30 uppercase tracking-widest">
+            <p>&copy; 2024 T. Schenkel GmbH. Alle Rechte vorbehalten.</p>
+            <p>Sanitär - Heizung - Service</p>
+        </div>
+    </footer>
+
+    <!-- STICKY EMERGENCY -->
+    <a href="tel:0796191819" class="fixed bottom-8 right-8 z-40 bg-red-600 hover:bg-red-500 text-white p-4 rounded-full shadow-2xl flex items-center gap-3 pr-6 transition-all scale-100 hover:scale-105 active:scale-95 group">
+        <span class="flex h-3 w-3 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+        </span>
+        <span class="font-bold uppercase text-xs tracking-widest">Notfall Service</span>
+    </a>
+
+    <!-- MODAL SYSTEM -->
+    <div id="modal-container" class="modal-overlay fixed inset-0 flex items-center justify-center p-6" onclick="closeModal(event)">
+        <!-- Quote Modal -->
+        <div id="modal-quote" class="modal-content glass max-w-lg w-full p-10 rounded-[2rem] hidden" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-extrabold">Offerte Anfragen</h2>
+                <button onclick="closeModal()" class="text-white/40 hover:text-white text-3xl">&times;</button>
+            </div>
+            <form id="quote-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs uppercase tracking-widest font-bold text-white/40 mb-2">Name</label>
+                    <input type="text" name="name" required class="w-full px-4 py-3">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-bold text-white/40 mb-2">E-Mail</label>
+                        <input type="email" name="email" required class="w-full px-4 py-3">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-bold text-white/40 mb-2">Telefon</label>
+                        <input type="tel" name="phone" required class="w-full px-4 py-3">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest font-bold text-white/40 mb-2">Gewünschte Leistung</label>
+                    <select name="service" class="w-full px-4 py-3">
+                        <option>Sanitär-Installation</option>
+                        <option>Heizungsservice</option>
+                        <option>Unterhalt / Reparatur</option>
+                        <option>Andere</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-gold text-dark-navy font-bold py-4 rounded-xl uppercase tracking-widest text-sm btn-luxury mt-4">
+                    Anfrage Senden
+                </button>
+            </form>
+        </div>
+
+        <!-- Service Modal -->
+        <div id="modal-service" class="modal-content glass max-w-2xl w-full p-10 rounded-[2rem] hidden" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-8">
+                <h2 id="service-title" class="text-3xl font-extrabold">Service Details</h2>
+                <button onclick="closeModal()" class="text-white/40 hover:text-white text-3xl">&times;</button>
+            </div>
+            <div class="space-y-6 text-white/70 leading-relaxed">
+                <p id="service-desc">Als lokaler Meisterbetrieb garantieren wir höchste Qualität bei der Ausführung sämtlicher Arbeiten. Wir verwenden ausschliesslich hochwertige Komponenten renommierter Hersteller.</p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="glass p-6 rounded-2xl">
+                        <h5 class="text-gold font-bold text-xs uppercase mb-2">Expertise</h5>
+                        <p class="text-sm">Jahrelange Erfahrung in der Region Seetal.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl">
+                        <h5 class="text-gold font-bold text-xs uppercase mb-2">Verfügbarkeit</h5>
+                        <p class="text-sm">Schnelle Reaktion dank lokaler Verankerung.</p>
+                    </div>
+                </div>
+                <button onclick="openModal('quote')" class="w-full bg-white/10 hover:bg-white/20 font-bold py-4 rounded-xl uppercase tracking-widest text-sm transition-all mt-6">
+                    Jetzt unverbindlich anfragen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.onload = function() {
+            // Navbar animation on scroll
+            ScrollTrigger.create({
+                start: 'top -50',
+                onUpdate: (self) => {
+                    const nav = document.getElementById('navbar');
+                    if (self.direction === 1) {
+                        nav.style.padding = '0.75rem 1.5rem';
+                        nav.classList.add('shadow-2xl');
+                    } else {
+                        nav.style.padding = '1rem 1.5rem';
+                        nav.classList.remove('shadow-2xl');
+                    }
+                }
+            });
+
+            // Reveal animations
+            gsap.utils.toArray('.reveal').forEach((elem) => {
+                gsap.to(elem, {
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+            });
+
+            // Hero Parallax
+            gsap.to('.hero-parallax', {
+                backgroundPosition: '50% 100%',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#home',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        };
+
+        function openModal(type, extraData = null) {
+            const container = document.getElementById('modal-container');
+            const modals = ['quote', 'service'];
+            modals.forEach(m => document.getElementById(`modal-${m}`).classList.add('hidden'));
+            
+            if (type === 'service') {
+                document.getElementById('service-title').innerText = extraData;
+            }
+
+            container.style.display = 'flex';
+            gsap.to(container, { opacity: 1, duration: 0.3 });
+            const target = document.getElementById(`modal-${type}`);
+            target.classList.remove('hidden');
+            gsap.fromTo(target, { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.2)' });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const container = document.getElementById('modal-container');
+            gsap.to(container, { opacity: 0, duration: 0.3, onComplete: () => {
+                container.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }});
+        }
+
+        function toggleFaq(btn) {
+            const item = btn.parentElement;
+            const content = item.querySelector('.faq-content');
+            const isOpen = item.classList.contains('active');
+
+            // Close others
+            document.querySelectorAll('.faq-item').forEach(el => {
+                el.classList.remove('active');
+                el.querySelector('.faq-content').classList.add('hidden');
+            });
+
+            if (!isOpen) {
+                item.classList.add('active');
+                content.classList.remove('hidden');
+                gsap.from(content, { height: 0, opacity: 0, duration: 0.3 });
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGB | T. Schenkel GmbH - Sanitär & Heizung Meisterschwanden</title>
+    <meta name="description" content="Allgemeine Geschäftsbedingungen der T. Schenkel GmbH – Vertragsbedingungen für Sanitär- und Heizungsleistungen in der Schweiz.">
+
+    <!-- Fonts (identical to main site) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Manrope:wght@200;400;700&display=swap" rel="stylesheet">
+
+    <!-- Libraries (GSAP + Tailwind) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* --- Same custom properties & global styles as index.html --- */
+        :root {
+            --gold: #D4AF37;
+            --gold-hover: #F9E076;
+            --dark-navy: #0A0F1A;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-navy);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .nav-logo {
+            font-family: 'Manrope', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .text-gold { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+
+        /* Custom Scrollbar (matching index) */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-navy); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* Reveal animation (same as main) */
+        .reveal { opacity: 0; transform: translateY(30px); }
+
+        /* Nav link underline (same) */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link.active { color: var(--gold); }
+        .nav-link.active::after { width: 100%; background-color: var(--gold); }
+
+        /* AGB specific - legal text styles */
+        .legal-section {
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.2s;
+        }
+        .legal-section:hover {
+            border-left-color: var(--gold);
+        }
+        .legal-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .legal-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .legal-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 0.8rem;
+        }
+        .agb-number {
+            display: inline-block;
+            width: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ========== NAVIGATION (IDENTICAL TO OTHER PAGES) ========== -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10 px-6 py-4 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gold rounded-full flex items-center justify-center font-bold text-dark-navy text-lg shadow-lg shadow-gold/20">TS</div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold uppercase leading-none">T. Schenkel</span>
+                    <span class="text-[8px] uppercase tracking-[0.2em] text-gold font-bold">Sanitär • Heizung</span>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-widest uppercase">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Leistungen</a>
+                <a href="references.html" class="nav-link">Referenzen</a>
+                <a href="about.html" class="nav-link">Über Uns</a>
+                <a href="contact.html" class="nav-link">Kontakt</a>
+                <a href="imprint.html" class="nav-link">Impressum</a>
+                <a href="privacy.html" class="nav-link">Datenschutz</a>
+                <a href="terms.html" class="nav-link active">AGB</a>
+            </div>
+
+            <a href="tel:0796191819" class="bg-white/10 hover:bg-white/20 text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] transition-all">
+                079 619 18 19
+            </a>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION (COMPACT, CONSISTENT) ========== -->
+    <header class="pt-40 pb-16 px-6 bg-gradient-to-b from-white/[0.02] to-transparent">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl reveal">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="h-[1px] w-12 bg-gold"></span>
+                    <span class="text-gold font-bold uppercase tracking-[0.3em] text-xs">Rechtliches</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] mb-6">
+                    Allgemeine <br><span class="text-gold italic">Geschäftsbedingungen</span>
+                </h1>
+                <p class="text-xl text-white/60 leading-relaxed">
+                    Vertragsbedingungen für unsere Dienstleistungen im Sanitär- und Heizungsbereich. Stand: Mai 2024.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== AGB CONTENT (GLASS CARDS) ========== -->
+    <section class="py-12 px-6">
+        <div class="max-w-4xl mx-auto space-y-8">
+            
+            <!-- Geltungsbereich -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    §1 Geltungsbereich
+                </h2>
+                <p class="text-white/70 text-sm leading-relaxed">
+                    Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge, Lieferungen und sonstigen Leistungen zwischen der <strong>T. Schenkel GmbH</strong> (nachfolgend „Auftragnehmer“) und ihren Kunden (nachfolgend „Auftraggeber“) im Bereich Sanitär-, Heizungs- und Serviceleistungen. Abweichende Bedingungen des Auftraggebers erkennen wir nur an, wenn wir ihnen ausdrücklich schriftlich zustimmen.
+                </p>
+            </div>
+
+            <!-- Angebot und Vertragsschluss -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    §2 Angebot und Vertragsschluss
+                </h2>
+                <div class="space-y-3 text-white/70 text-sm leading-relaxed">
+                    <p>1. Unsere Angebote sind freibleibend und unverbindlich, solange kein schriftlicher Auftrag oder Werkvertrag unterzeichnet wurde.</p>
+                    <p>2. Ein Vertrag kommt erst durch unsere schriftliche Auftragsbestätigung oder durch Ausführung der Leistung zustande. Mündliche Nebenabreden bedürfen zu ihrer Wirksamkeit der schriftlichen Bestätigung.</p>
+                    <p>3. Der Auftraggeber stellt sicher, dass alle für die Ausführung notwendigen Angaben (Pläne, Masse, Zugänglichkeit) rechtzeitig und vollständig übermittelt werden. Eventuell anfallende Mehrkosten durch unvollständige oder falsche Angaben gehen zu Lasten des Auftraggebers.</p>
+                </div>
+            </div>
+
+            <!-- Preise und Zahlungsbedingungen -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    §3 Preise und Zahlungsbedingungen
+                </h2>
+                <div class="space-y-3 text-white/70 text-sm leading-relaxed">
+                    <p>1. Alle Preise verstehen sich in Schweizer Franken (CHF) zuzüglich der gesetzlichen Mehrwertsteuer (MWST). Preisänderungen aufgrund von Materialpreisschwankungen oder Tarifänderungen bleiben vorbehalten.</p>
+                    <p>2. Der Auftragnehmer ist berechtigt, für grössere Aufträge angemessene Akontozahlungen zu verlangen. Die Schlussrechnung ist nach vollständiger Leistungserbringung innerhalb von 30 Tagen netto ohne Abzug zu bezahlen, sofern nichts anderes vereinbart wurde.</p>
+                    <p>3. Bei Zahlungsverzug werden Verzugszinsen in Höhe von 5 % über dem jeweiligen Basiszinssatz der Schweizerischen Nationalbank berechnet. Mahn- und Inkassospesen gehen zu Lasten des Auftraggebers.</p>
+                    <p>4. Der Auftraggeber kann nur mit unbestrittenen oder rechtskräftig festgestellten Forderungen aufrechnen oder ein Zurückbehaltungsrecht ausüben.</p>
+                </div>
+            </div>
+
+            <!-- Ausführung der Leistungen / Lieferfristen -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    §4 Ausführung der Leistungen / Termine
+                </h2>
+                <div class="space-y-3 text-white/70 text-sm leading-relaxed">
+                    <p>1. Vereinbarte Termine und Fristen sind verbindlich, sofern sie schriftlich bestätigt wurden. Verzögerungen durch höhere Gewalt, Betriebsstörungen, Streik, behördliche Massnahmen oder nicht rechtzeitige Materiallieferungen Dritter verlängern die Fristen angemessen.</p>
+                    <p>2. Der Auftraggeber ist verpflichtet, für eine freie Zugänglichkeit der Arbeitsstellen sowie für notwendige Anschlüsse (Strom, Wasser) zu sorgen. Andernfalls können Mehrkosten und Verzögerungen entstehen.</p>
+                    <p>3. Teilleistungen können separat berechnet und abgenommen werden, sofern sie wirtschaftlich sinnvoll sind.</p>
+                </div>
+            </div>
+
+            <!-- Abnahme / Mängelrüge / Gewährleistung -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    §5 Abnahme, Mängelrüge & Gewährleistung
+                </h2>
+                <div class="space-y-3 text-white/70 text-sm leading-relaxed">
+                    <p>1. Der Auftraggeber hat die erbrachten Leistungen unverzüglich nach Fertigstellung zu prüfen und offensichtliche Mängel innerhalb von 10 Werktagen schriftlich anzuzeigen. Versteckte Mängel sind innerhalb der gesetzlichen Verjährungsfrist von 2 Jahren ab Abnahme anzuzeigen.</p>
+                    <p>2. Bei berechtigter Mängelrüge wird der Auftragnehmer nach seiner Wahl den Mangel beheben oder eine angemessene Preisminderung gewähren. Nachbesserungsversuche gelten als nicht anerkannt, es sei denn, der Mangel wird dadurch endgültig beseitigt.</p>
+                    <p>3. Die Gewährleistung erstreckt sich nicht auf natürlichen Verschleiss, unsachgemässe Behandlung, eigenmächtige Veränderungen durch den Auftraggeber oder Dritte sowie auf Schäden durch höhere Gewalt.</p>
+                </div>
+            </div>
+
+            <!-- Haftung -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    §6 Haftung
+                </h2>
+                <div class="space-y-3 text-white/70 text-sm leading-relaxed">
+                    <p>1. Der Auftragnehmer haftet unbeschadet weiterer gesetzlicher Bestimmungen nur für Schäden, die auf vorsätzlichem oder grob fahrlässigem Verhalten seiner Organe oder leitenden Angestellten beruhen. Für einfache Fahrlässigkeit haftet der Auftragnehmer nur bei Verletzung wesentlicher Vertragspflichten, jedoch beschränkt auf den vorhersehbaren, typischen Schaden.</p>
+                    <p>2. Eine Haftung für Folgeschäden, insbesondere entgangenen Gewinn, Betriebsunterbrechungen oder Schäden an nicht versicherten Gegenständen, ist ausgeschlossen, soweit gesetzlich zulässig.</p>
+                    <p>3. Der Auftraggeber ist verpflichtet, für ausreichenden Versicherungsschutz (Gebäude-, Hausrat- und Betriebsunterbrechungsversicherung) zu sorgen.</p>
+                </div>
+            </div>
+
+            <!-- Eigentumsvorbehalt -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 9H9m6 0v6m0-6L9 15M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    §7 Eigentumsvorbehalt
+                </h2>
+                <p class="text-white/70 text-sm leading-relaxed">
+                    Bis zur vollständigen Bezahlung aller Forderungen aus der Geschäftsverbindung bleiben gelieferte Materialien und eingebaute Komponenten Eigentum des Auftragnehmers. Der Auftraggeber ist verpflichtet, das Eigentum des Auftragnehmers zu respektieren und die Gegenstände pfleglich zu behandeln. Bei Pfändung oder anderen Zugriffen Dritter hat der Auftraggeber den Auftragnehmer unverzüglich zu benachrichtigen.
+                </p>
+            </div>
+
+            <!-- Kündigung / Rücktritt -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
+                    §8 Kündigung und Rücktritt
+                </h2>
+                <div class="space-y-3 text-white/70 text-sm leading-relaxed">
+                    <p>1. Der Auftraggeber kann jederzeit ohne Angabe von Gründen von einem Werkvertrag zurücktreten. In diesem Fall hat er dem Auftragnehmer die bereits erbrachten Leistungen sowie den entgangenen Gewinn (pauschal 20% des Auftragswerts, höherer Schaden nachweisbar) zu ersetzen.</p>
+                    <p>2. Der Auftragnehmer kann aus wichtigem Grund (z.B. Zahlungsverzug des Auftraggebers, unüberwindbare Hindernisse) den Vertrag fristlos kündigen. Bereits erbrachte Leistungen sind zu vergüten.</p>
+                </div>
+            </div>
+
+            <!-- Schlussbestimmungen / Gerichtsstand -->
+            <div class="glass rounded-[2rem] p-8 md:p-10 reveal">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    §9 Schlussbestimmungen, Gerichtsstand
+                </h2>
+                <div class="space-y-3 text-white/70 text-sm leading-relaxed">
+                    <p>1. Es gilt schweizerisches Recht unter Ausschluss des UN-Kaufrechts (CISG).</p>
+                    <p>2. Gerichtsstand für alle Streitigkeiten aus oder im Zusammenhang mit diesem Vertrag ist <strong>Meisterschwanden</strong>, sofern der Auftraggeber Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen ist. Im Übrigen gilt der gesetzliche Gerichtsstand.</p>
+                    <p>3. Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt. Anstelle der unwirksamen Bestimmung tritt die gesetzliche Regelung.</p>
+                    <p>4. Änderungen oder Ergänzungen dieser AGB bedürfen der Schriftform.</p>
+                </div>
+            </div>
+
+            <!-- Stand / Hinweis auf separate Seiten -->
+            <div class="text-center text-white/30 text-[10px] uppercase tracking-widest mt-8 reveal">
+                <p>© 2024 T. Schenkel GmbH – Allgemeine Geschäftsbedingungen (Stand Mai 2024)</p>
+                <p class="mt-2">Es gelten ergänzend das <a href="imprint.html" class="text-gold hover:underline">Impressum</a> und die <a href="privacy.html" class="text-gold hover:underline">Datenschutzerklärung</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STICKY EMERGENCY BUTTON (SAME AS INDEX) ========== -->
+    <a href="tel:0796191819" class="fixed bottom-8 right-8 z-40 bg-red-600 hover:bg-red-500 text-white p-4 rounded-full shadow-2xl flex items-center gap-3 pr-6 transition-all scale-100 hover:scale-105 active:scale-95 group">
+        <span class="flex h-3 w-3 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+        </span>
+        <span class="font-bold uppercase text-xs tracking-widest">Notfall Service</span>
+    </a>
+
+    <!-- ========== FOOTER (IDENTICAL TO OTHER PAGES) ========== -->
+    <footer class="py-20 px-6 border-t border-white/10 mt-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center font-bold text-white/50">TS</div>
+                <p class="text-sm text-white/40">&copy; 2024 T. Schenkel GmbH. Alle Rechte vorbehalten.</p>
+            </div>
+            <div class="flex gap-8 text-[10px] uppercase tracking-widest font-bold text-white/30">
+                <a href="index.html" class="hover:text-gold transition-colors">Home</a>
+                <a href="services.html" class="hover:text-gold transition-colors">Leistungen</a>
+                <a href="references.html" class="hover:text-gold transition-colors">Referenzen</a>
+                <a href="about.html" class="hover:text-gold transition-colors">Über uns</a>
+                <a href="contact.html" class="hover:text-gold transition-colors">Kontakt</a>
+                <a href="imprint.html" class="hover:text-gold transition-colors">Impressum</a>
+                <a href="privacy.html" class="hover:text-gold transition-colors">Datenschutz</a>
+                <a href="terms.html" class="text-gold">AGB</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS (GSAP REVEAL + NAVBAR SCROLL) ========== -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.onload = function() {
+            // Navbar shrink effect
+            ScrollTrigger.create({
+                start: 'top -50',
+                onUpdate: (self) => {
+                    const nav = document.getElementById('navbar');
+                    if (self.direction === 1 && self.scrollY > 50) {
+                        nav.style.padding = '0.75rem 1.5rem';
+                        nav.classList.add('shadow-2xl');
+                    } else {
+                        nav.style.padding = '1rem 1.5rem';
+                        nav.classList.remove('shadow-2xl');
+                    }
+                }
+            });
+
+            // Reveal animations for all sections
+            gsap.utils.toArray('.reveal').forEach((elem) => {
+                gsap.to(elem, {
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+            });
+        };
+    </script>
+</body>
+</html>

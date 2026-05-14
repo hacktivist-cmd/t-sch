@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Über uns | T. Schenkel GmbH - Sanitär & Heizung</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Manrope:wght@200;400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-navy: #0A0F1A;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-navy);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Manrope', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .text-gold { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+
+        .reveal { opacity: 0; transform: translateY(30px); }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--gold);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gold rounded-full flex items-center justify-center font-bold text-dark-navy text-lg shadow-lg">TS</div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold uppercase leading-none">T. Schenkel</span>
+                    <span class="text-[8px] uppercase tracking-[0.2em] text-gold font-bold">Sanitär • Heizung</span>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-widest uppercase">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Leistungen</a>
+                <a href="reference.html" class="nav-link">Referenzen</a>
+                <a href="about.html" class="text-gold">Über Uns</a>
+                <a href="contact.html" class="nav-link">Kontakt</a>
+            </div>
+
+            <a href="tel:0796191819" class="bg-white/10 hover:bg-white/20 text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] transition-all">
+                079 619 18 19
+            </a>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4 block">Unsere Geschichte</span>
+                    <h1 class="text-6xl md:text-8xl font-extrabold mb-8 leading-tight">Tradition trifft <br><span class="text-gold italic">Moderne.</span></h1>
+                    <p class="text-xl text-white/50 leading-relaxed mb-8">
+                        Als tief im Seetal verwurzeltes Unternehmen steht die T. Schenkel GmbH für mehr als nur Handwerk. Wir stehen für das Versprechen, jedes Zuhause mit höchster Präzision und persönlicher Hingabe zu betreuen.
+                    </p>
+                    <div class="flex gap-12">
+                        <div>
+                            <p class="text-4xl font-bold text-white mb-1">Meister</p>
+                            <p class="text-xs uppercase tracking-widest text-gold font-bold">Zertifiziert</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-white mb-1">Lokal</p>
+                            <p class="text-xs uppercase tracking-widest text-gold font-bold">In Meisterschwanden</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative reveal">
+                    <div class="aspect-square rounded-[3rem] overflow-hidden border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200" alt="Workplace" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 glass p-8 rounded-3xl max-w-xs border-gold/20 border">
+                        <p class="italic text-white/80 text-sm italic">"Qualität bedeutet für uns, dass der Kunde zurückkommt, nicht das Produkt."</p>
+                        <p class="mt-4 font-bold text-xs uppercase tracking-widest text-gold">— Thomas Schenkel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-6">Wofür wir stehen.</h2>
+                <p class="text-white/40 max-w-2xl mx-auto">Unsere Werte sind das Fundament unserer täglichen Arbeit und der Grund, warum uns Kunden im ganzen Aargau vertrauen.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass p-12 rounded-[2.5rem] reveal">
+                    <div class="text-gold mb-6">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Verlässlichkeit</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Ein Wort ist bei uns ein Wort. Wir halten Termine ein und kommunizieren transparent über Kosten und Zeitpläne.</p>
+                </div>
+                <div class="glass p-12 rounded-[2.5rem] reveal" style="transition-delay: 0.1s">
+                    <div class="text-gold mb-6">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Präzision</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Haustechnik verzeiht keine Fehler. Deshalb arbeiten wir mit Schweizer Gründlichkeit bis ins kleinste Detail.</p>
+                </div>
+                <div class="glass p-12 rounded-[2.5rem] reveal" style="transition-delay: 0.2s">
+                    <div class="text-gold mb-6">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Nachhaltigkeit</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Wir denken an morgen. Unsere Lösungen für Heizung und Wasser sind auf Langlebigkeit und Effizienz ausgelegt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="order-2 lg:order-1 reveal">
+                <div class="relative">
+                    <div class="aspect-[3/4] rounded-[4rem] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800" alt="Thomas Schenkel" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -top-10 -left-10 w-40 h-40 border-l-2 border-t-2 border-gold rounded-tl-[4rem]"></div>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2 reveal">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-8">Der Kopf dahinter.</h2>
+                <div class="space-y-6 text-white/60 leading-relaxed text-lg">
+                    <p>
+                        Mein Name ist Thomas Schenkel. Als Gründer und Geschäftsführer der T. Schenkel GmbH habe ich mir zum Ziel gesetzt, erstklassige Haustechnik-Dienstleistungen in meine Heimatregion zu bringen.
+                    </p>
+                    <p>
+                        Nach langjähriger Erfahrung in der Branche und zahlreichen erfolgreich abgeschlossenen Projekten, war der Schritt in die Selbstständigkeit eine Herzensangelegenheit. Ich glaube fest daran, dass persönlicher Service und lokales Vertrauen die wichtigsten Bausteine für eine erfolgreiche Zusammenarbeit sind.
+                    </p>
+                    <p>
+                        Zusammen mit meinem Team sorge ich dafür, dass Sie sich in Ihren vier Wänden rundum wohlfühlen – egal ob es um das perfekte Klima oder das entspannende Bad geht.
+                    </p>
+                </div>
+                <div class="mt-10 flex items-center gap-6">
+                    <div class="w-16 h-[1px] bg-gold"></div>
+                    <span class="text-gold font-bold uppercase tracking-widest text-sm">Thomas Schenkel, Inhaber</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 border-t border-white/5">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-12 italic">Lernen wir uns <span class="text-gold">kennen.</span></h2>
+            <p class="text-xl text-white/50 mb-12">Haben Sie Fragen zu einem Projekt oder benötigen Sie eine fachmännische Einschätzung? Wir sind nur einen Anruf entfernt.</p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="index.html#contact" class="bg-gold text-dark-navy px-10 py-5 rounded-full font-bold uppercase tracking-widest text-sm hover:scale-105 transition-all">Zum Kontaktformular</a>
+                <a href="tel:0796191819" class="border border-white/20 px-10 py-5 rounded-full font-bold uppercase tracking-widest text-sm hover:bg-white/5 transition-all">079 619 18 19</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center font-bold text-white/50">TS</div>
+                <p class="text-sm text-white/40">&copy; 2024 T. Schenkel GmbH. Alle Rechte vorbehalten.</p>
+            </div>
+            <div class="flex gap-8 text-[10px] uppercase tracking-widest font-bold text-white/30">
+                <a href="index.html" class="hover:text-gold transition-colors">Home</a>
+                <a href="services.html" class="hover:text-gold transition-colors">Leistungen</a>
+                <a href="references.html" class="hover:text-gold transition-colors">Referenzen</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.onload = function() {
+            gsap.utils.toArray('.reveal').forEach((elem) => {
+                gsap.to(elem, {
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    ease: 'power3.out'
+                });
+            });
+        };
+    </script>
+</body>
+</html>

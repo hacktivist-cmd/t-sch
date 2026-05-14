@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leistungen | T. Schenkel GmbH - Sanitär & Heizung</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Manrope:wght@200;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-hover: #F9E076;
+            --dark-navy: #0A0F1A;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-navy);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Manrope', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .text-gold { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+
+        .reveal { opacity: 0; transform: translateY(30px); }
+
+        .service-nav-active {
+            color: var(--gold);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            left: -2px;
+            top: 0;
+            height: 100%;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+        }
+
+        .category-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .category-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gold rounded-full flex items-center justify-center font-bold text-dark-navy text-lg shadow-lg">TS</div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold uppercase leading-none">T. Schenkel</span>
+                    <span class="text-[8px] uppercase tracking-[0.2em] text-gold font-bold">Sanitär • Heizung</span>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-widest uppercase">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="service.html" class="nav-link">Leistungen</a>
+                <a href="reference.html" class="nav-link">Referenzen</a>
+                <a href="about.html" class="nav-link">Über Uns</a>
+                <a href="contact.html" class="nav-link">Kontakt</a>
+            </div>
+
+             <a href="tel:0796191819" class="bg-white/10 hover:bg-white/20 text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] transition-all">
+                079 619 18 19
+            </a>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="pt-40 pb-20 px-6 bg-gradient-to-b from-white/[0.02] to-transparent">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl">
+                <h1 class="text-6xl md:text-8xl font-extrabold mb-8 reveal">Unsere <span class="text-gold italic">Leistungen.</span></h1>
+                <p class="text-xl text-white/50 leading-relaxed reveal">
+                    Von der ersten Skizze Ihres Traumbads bis zur hocheffizienten Wärmepumpen-Anlage – wir begleiten Sie mit fachlicher Kompetenz und Schweizer Präzision im gesamten Seetal.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN SERVICES SECTIONS -->
+    <section id="sanitaer" class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div class="reveal">
+                <span class="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4 block">01. Sanitärinstallationen</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-8">Wasser in seiner <br>schönsten Form.</h2>
+                <p class="text-white/60 mb-8 leading-relaxed">
+                    Wir verwandeln Nasszellen in Wohlfühloasen. Ob Neubau, Umbau oder einfache Instandsetzung – wir setzen auf langlebige Materialien und modernste Technik.
+                </p>
+                
+                <div class="space-y-6">
+                    <div class="category-card p-6 rounded-2xl glass">
+                        <h4 class="font-bold text-lg mb-2">Badsanierungen & Design</h4>
+                        <p class="text-sm text-white/40">Komplette Neugestaltung aus einer Hand. Wir koordinieren alle Schnittstellen (Plattenleger, Elektriker) für Ihr schlüsselfertiges Bad.</p>
+                    </div>
+                    <div class="category-card p-6 rounded-2xl glass">
+                        <h4 class="font-bold text-lg mb-2">Apparate- & Armaturenaustausch</h4>
+                        <p class="text-sm text-white/40">Modernisierung Ihrer Sanitärobjekte für mehr Komfort und geringeren Wasserverbrauch.</p>
+                    </div>
+                    <div class="category-card p-6 rounded-2xl glass">
+                        <h4 class="font-bold text-lg mb-2">Wasseraufbereitung & Enthärtung</h4>
+                        <p class="text-sm text-white/40">Schutz Ihrer Leitungen und Geräte durch professionelle Entkalkungsanlagen für kalkfreies Wasser.</p>
+                    </div>
+                    <div class="category-card p-6 rounded-2xl glass">
+                        <h4 class="font-bold text-lg mb-2">Leitungssysteme & Abwasser</h4>
+                        <p class="text-sm text-white/40">Sichere Trinkwasserversorgung und professionelle Entwässerungslösungen für Neubauten und Sanierungen.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative reveal">
+                <div class="sticky top-32">
+                    <div class="aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1620626011761-9963d7521477?auto=format&fit=crop&w=1200" alt="Luxury Bathroom" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 glass p-8 rounded-3xl hidden md:block max-w-xs">
+                        <p class="text-gold font-bold text-2xl mb-2">100+</p>
+                        <p class="text-xs uppercase tracking-widest font-bold">Realisierte Traumbäder in der Region</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEIZUNG SECTION -->
+    <section id="heizung" class="py-24 px-6 bg-black/20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div class="order-2 lg:order-1 relative reveal">
+                <div class="sticky top-32">
+                    <div class="aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ecc?auto=format&fit=crop&w=1200" alt="Heating Systems" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2 reveal">
+                <span class="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4 block">02. Heizungssysteme</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-8">Effiziente Wärme <br>für Generationen.</h2>
+                <p class="text-white/60 mb-8 leading-relaxed">
+                    Nachhaltigkeit trifft auf Komfort. Wir finden das Heizsystem, das perfekt zu Ihrem Gebäude und Ihrem Budget passt.
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="glass p-8 rounded-3xl border-t-4 border-t-gold">
+                        <h4 class="font-bold mb-3">Wärmepumpen</h4>
+                        <p class="text-xs text-white/50">Luft/Wasser oder Sole/Wasser Lösungen für maximale Unabhängigkeit von fossilen Brennstoffen.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl">
+                        <h4 class="font-bold mb-3">Heizkesselsanierung</h4>
+                        <p class="text-xs text-white/50">Austausch veralteter Öl- oder Gasheizungen gegen moderne Brennwerttechnik.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl">
+                        <h4 class="font-bold mb-3">Fussbodenheizung</h4>
+                        <p class="text-xs text-white/50">Planung, Verlegung und regelmässiges Spülen (Reinigung) für optimale Wärmeübertragung.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl">
+                        <h4 class="font-bold mb-3">Heizkörper-Service</h4>
+                        <p class="text-xs text-white/50">Montage moderner Design-Heizkörper und Austausch von Thermostatventilen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALTERNATIVE ENERGIEN -->
+    <section id="alternativ" class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4 block">03. Nachhaltige Energie</span>
+                <h2 class="text-4xl md:text-6xl font-extrabold">Zukunftsorientiert <br>Heizen.</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="glass p-12 rounded-[3rem] reveal">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-4">
+                        <span class="w-10 h-10 bg-gold/20 rounded-full flex items-center justify-center text-gold text-sm">A</span>
+                        Solarthermie
+                    </h3>
+                    <p class="text-white/50 mb-8 leading-relaxed">Nutzen Sie die Kraft der Sonne für Ihre Warmwasseraufbereitung und zur Heizungsunterstützung. Wir planen und installieren massgeschneiderte Kollektorenanlagen.</p>
+                    <ul class="space-y-3 text-sm text-white/80">
+                        <li class="flex items-center gap-2">✓ Reduktion der Energiekosten</li>
+                        <li class="flex items-center gap-2">✓ CO2-neutrale Wärmegewinnung</li>
+                        <li class="flex items-center gap-2">✓ Wertsteigerung Ihrer Immobilie</li>
+                    </ul>
+                </div>
+                <div class="glass p-12 rounded-[3rem] reveal">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-4">
+                        <span class="w-10 h-10 bg-gold/20 rounded-full flex items-center justify-center text-gold text-sm">B</span>
+                        Hybrid-Systeme
+                    </h3>
+                    <p class="text-white/50 mb-8 leading-relaxed">Die intelligente Kombination verschiedener Energieträger (z.B. Gas + Solar oder Holz + Wärmepumpe) für maximale Ausfallsicherheit und Effizienz.</p>
+                    <ul class="space-y-3 text-sm text-white/80">
+                        <li class="flex items-center gap-2">✓ Optimale Nutzung vorhandener Ressourcen</li>
+                        <li class="flex items-center gap-2">✓ Flexible Anpassung an Marktpreise</li>
+                        <li class="flex items-center gap-2">✓ Höchste Betriebssicherheit</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICE SECTION -->
+    <section id="service" class="py-24 px-6 bg-white/5">
+                    <p class="text-white/50 text-sm leading-relaxed">Regelmässige Checks Ihrer Heizung und Sanitäranlagen erhöhen die Lebensdauer, sichern die Garantie und sparen langfristig Kosten.</p>
+                </div>
+                <div class="glass p-10 rounded-[2rem] reveal">
+                    <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Boiler-Service</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Professionelle Boilerentkalkung und Anodenschutz für hygienisches Warmwasser und optimale Energieeffizienz Ihres Speichers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-32 px-6">
+        <div class="max-w-5xl mx-auto glass rounded-[4rem] p-16 text-center reveal">
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-8">Bereit für Ihr <br><span class="text-gold">Projekt?</span></h2>
+            <p class="text-xl text-white/50 mb-12 max-w-2xl mx-auto">Kontaktieren Sie uns für eine unverbindliche Beratung vor Ort. Wir finden die optimale Lösung für Ihr Zuhause.</p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="index.html#contact" class="bg-gold text-dark-navy px-10 py-5 rounded-full font-bold uppercase tracking-widest text-sm hover:scale-105 transition-all">Jetzt Anfragen</a>
+                <a href="tel:0796191819" class="border border-white/20 hover:bg-white/5 px-10 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all">079 619 18 19</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANDS -->
+    <section class="py-20 px-6 opacity-30">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-12 md:gap-24 grayscale">
+            <span class="text-2xl font-black italic">GEBERIT</span>
+            <span class="text-2xl font-black italic">LAUFEN</span>
+            <span class="text-2xl font-black italic">HANSGROHE</span>
+            <span class="text-2xl font-black italic">VIESSMANN</span>
+            <span class="text-2xl font-black italic">V-ZUG</span>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-20 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center font-bold text-white/50">TS</div>
+                <p class="text-sm text-white/40">&copy; 2024 T. Schenkel GmbH. Alle Rechte vorbehalten.</p>
+            </div>
+            <div class="flex gap-8 text-[10px] uppercase tracking-widest font-bold text-white/30">
+                <a href="index.html" class="hover:text-gold transition-colors">Home</a>
+                <a href="index.html#gallery" class="hover:text-gold transition-colors">Referenzen</a>
+                <a href="#" class="hover:text-gold transition-colors">Impressum</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.onload = function() {
+            // Reveal animations
+            gsap.utils.toArray('.reveal').forEach((elem) => {
+                gsap.to(elem, {
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+            });
+        };
+    </script>
+</body>
+</html>

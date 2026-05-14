@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referenzen | T. Schenkel GmbH - Sanitär & Heizung</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Manrope:wght@200;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-hover: #F9E076;
+            --dark-navy: #0A0F1A;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-navy);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Manrope', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .text-gold { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+
+        .reveal { opacity: 0; transform: translateY(30px); }
+
+        .filter-btn.active {
+            background-color: var(--gold);
+            color: var(--dark-navy);
+            border-color: var(--gold);
+        }
+
+        .project-card {
+            transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gold rounded-full flex items-center justify-center font-bold text-dark-navy text-lg shadow-lg">TS</div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold uppercase leading-none text-white">T. Schenkel</span>
+                    <span class="text-[8px] uppercase tracking-[0.2em] text-gold font-bold">Sanitär • Heizung</span>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-widest uppercase">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="service.html" class="nav-link">Leistungen</a>
+                <a href="reference.html" class="text-gold">Referenzen</a>
+                <a href="about.html" class="nav-link">Über Uns</a>
+                <a href="contact.html" class="nav-link">Kontakt</a>
+            </div>
+
+            <a href="tel:0796191819" class="bg-white/10 hover:bg-white/20 text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] transition-all">
+                079 619 18 19
+            </a>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-8">
+                <div class="max-w-3xl">
+                    <span class="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4 block reveal">Portfolio</span>
+                    <h1 class="text-6xl md:text-8xl font-extrabold mb-8 reveal">Unsere <span class="text-gold italic">Projekte.</span></h1>
+                    <p class="text-xl text-white/50 leading-relaxed reveal">
+                        Entdecken Sie eine Auswahl unserer realisierten Arbeiten im Seetal. Von modernen Badezimmer-Träumen bis hin zu hocheffizienten Heizungssystemen.
+                    </p>
+                </div>
+                <!-- Filter Controls -->
+                <div class="flex flex-wrap gap-3 reveal pb-2">
+                    <button class="filter-btn active px-6 py-2 rounded-full border border-white/20 text-[10px] font-bold uppercase tracking-widest transition-all" onclick="filterProjects('all')">Alle</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-white/20 text-[10px] font-bold uppercase tracking-widest transition-all" onclick="filterProjects('sanitaer')">Sanitär</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-white/20 text-[10px] font-bold uppercase tracking-widest transition-all" onclick="filterProjects('heizung')">Heizung</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: Sanitaer -->
+                <div class="project-card group relative aspect-[4/5] rounded-[2rem] overflow-hidden glass reveal" data-category="sanitaer">
+                    <img src="https://images.unsplash.com/photo-1620626011761-9963d7521477?auto=format&fit=crop&w=800" alt="Luxusbad Meisterschwanden" class="w-full h-full object-cover transition-transform duration-700">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-navy via-dark-navy/40 to-transparent opacity-0 translate-y-4 flex flex-col justify-end p-10 transition-all duration-500">
+                        <span class="text-gold text-[10px] font-bold uppercase tracking-widest mb-2">Badsanierung</span>
+                        <h3 class="text-2xl font-bold mb-4">Luxusbad <br>Meisterschwanden</h3>
+                        <p class="text-sm text-white/60 mb-6">Komplette Neugestaltung mit bodenebener Dusche und hochwertigen Laufen-Armaturen.</p>
+                        <div class="flex gap-4">
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Design</span>
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Wellness</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Heizung -->
+                <div class="project-card group relative aspect-[4/5] rounded-[2rem] overflow-hidden glass reveal" data-category="heizung">
+                    <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ecc?auto=format&fit=crop&w=800" alt="Wärmepumpe Seengen" class="w-full h-full object-cover transition-transform duration-700">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-navy via-dark-navy/40 to-transparent opacity-0 translate-y-4 flex flex-col justify-end p-10 transition-all duration-500">
+                        <span class="text-gold text-[10px] font-bold uppercase tracking-widest mb-2">Heizsysteme</span>
+                        <h3 class="text-2xl font-bold mb-4">Luft/Wasser <br>Wärmepumpe</h3>
+                        <p class="text-sm text-white/60 mb-6">Nachhaltiger Heizungsersatz in Seengen. Steigerung der Energieeffizienz um 40%.</p>
+                        <div class="flex gap-4">
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Ökologisch</span>
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Modern</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Sanitaer -->
+                <div class="project-card group relative aspect-[4/5] rounded-[2rem] overflow-hidden glass reveal" data-category="sanitaer">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800" alt="Gästebad Modernisierung" class="w-full h-full object-cover transition-transform duration-700">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-navy via-dark-navy/40 to-transparent opacity-0 translate-y-4 flex flex-col justify-end p-10 transition-all duration-500">
+                        <span class="text-gold text-[10px] font-bold uppercase tracking-widest mb-2">Sanitär</span>
+                        <h3 class="text-2xl font-bold mb-4">Gästebad <br>Modernisierung</h3>
+                        <p class="text-sm text-white/60 mb-6">Platzsparende Lösungen mit Fokus auf zeitloses Design und Langlebigkeit.</p>
+                        <div class="flex gap-4">
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Kompakt</span>
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Stilvoll</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Heizung -->
+                <div class="project-card group relative aspect-[4/5] rounded-[2rem] overflow-hidden glass reveal" data-category="heizung">
+                    <img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&w=800" alt="Fussbodenheizung Sanierung" class="w-full h-full object-cover transition-transform duration-700">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-navy via-dark-navy/40 to-transparent opacity-0 translate-y-4 flex flex-col justify-end p-10 transition-all duration-500">
+                        <span class="text-gold text-[10px] font-bold uppercase tracking-widest mb-2">Unterhalt</span>
+                        <h3 class="text-2xl font-bold mb-4">Fussbodenheizung <br>Spülung</h3>
+                        <p class="text-sm text-white/60 mb-6">Professionelle Reinigung des Systems zur Wiederherstellung der vollen Heizleistung.</p>
+                        <div class="flex gap-4">
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Wartung</span>
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Effizienz</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: Sanitaer -->
+                <div class="project-card group relative aspect-[4/5] rounded-[2rem] overflow-hidden glass reveal" data-category="sanitaer">
+                    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800" alt="Mehrfamilienhaus Installation" class="w-full h-full object-cover transition-transform duration-700">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-navy via-dark-navy/40 to-transparent opacity-0 translate-y-4 flex flex-col justify-end p-10 transition-all duration-500">
+                        <span class="text-gold text-[10px] font-bold uppercase tracking-widest mb-2">Neubau</span>
+                        <h3 class="text-2xl font-bold mb-4">MFH Überbauung <br>Lenzburg</h3>
+                        <p class="text-sm text-white/60 mb-6">Komplette Sanitärinstallation für 8 Wohneinheiten inklusive Kellerräume.</p>
+                        <div class="flex gap-4">
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Grossbau</span>
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Präzision</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Heizung -->
+                <div class="project-card group relative aspect-[4/5] rounded-[2rem] overflow-hidden glass reveal" data-category="heizung">
+                    <img src="https://images.unsplash.com/photo-1521207418485-99c705420785?auto=format&fit=crop&w=800" alt="Boilerentkalkung Service" class="w-full h-full object-cover transition-transform duration-700">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-navy via-dark-navy/40 to-transparent opacity-0 translate-y-4 flex flex-col justify-end p-10 transition-all duration-500">
+                        <span class="text-gold text-[10px] font-bold uppercase tracking-widest mb-2">Service</span>
+                        <h3 class="text-2xl font-bold mb-4">Boiler-Service <br>& Wartung</h3>
+                        <p class="text-sm text-white/60 mb-6">Regelmässige Entkalkung sichert die Trinkwasserqualität und spart Energiekosten.</p>
+                        <div class="flex gap-4">
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Werterhalt</span>
+                            <span class="text-[10px] py-1 px-3 border border-white/10 rounded-full bg-white/5 uppercase">Hygiene</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-8 italic">Qualität ist kein Zufall.</h2>
+                <p class="text-white/50 text-lg mb-8 leading-relaxed">
+                    Hinter jedem dieser Projekte steht die Leidenschaft für das Handwerk und das Ziel, für unsere Kunden im Seetal die bestmögliche Lösung zu schaffen. Wir arbeiten ausschliesslich mit Partnern zusammen, die denselben hohen Anspruch an Material und Ästhetik haben.
+                </p>
+                <div class="grid grid-cols-2 gap-8 grayscale opacity-40">
+                    <span class="text-xl font-black italic">GEBERIT</span>
+                    <span class="text-xl font-black italic">LAUFEN</span>
+                    <span class="text-xl font-black italic">HANSGROHE</span>
+                    <span class="text-xl font-black italic">VIESSMANN</span>
+                </div>
+            </div>
+            <div class="glass p-12 rounded-[3rem] text-center reveal">
+                <h3 class="text-3xl font-bold mb-6">Ihr Projekt als nächste Referenz?</h3>
+                <p class="text-white/50 mb-10">Lassen Sie uns gemeinsam Grosses schaffen. Wir beraten Sie unverbindlich.</p>
+                <a href="index.html#contact" class="inline-block bg-gold text-dark-navy px-10 py-5 rounded-full font-bold uppercase tracking-widest text-sm hover:scale-105 transition-all">Jetzt Kontakt aufnehmen</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-20 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center font-bold text-white/50">TS</div>
+                <p class="text-sm text-white/40">&copy; 2024 T. Schenkel GmbH. Alle Rechte vorbehalten.</p>
+            </div>
+            <div class="flex gap-8 text-[10px] uppercase tracking-widest font-bold text-white/30">
+                <a href="index.html" class="hover:text-gold transition-colors">Home</a>
+                <a href="services.html" class="hover:text-gold transition-colors">Leistungen</a>
+                <a href="index.html#contact" class="hover:text-gold transition-colors">Kontakt</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.onload = function() {
+            // Initial reveal animations
+            gsap.utils.toArray('.reveal').forEach((elem) => {
+                gsap.to(elem, {
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+            });
+        };
+
+        function filterProjects(category) {
+            const projects = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Update button active state
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.toLowerCase() === category || (category === 'all' && btn.textContent === 'Alle')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // GSAP Animation for filtering
+            gsap.to(projects, {
+                opacity: 0,
+                scale: 0.9,
+                duration: 0.3,
+                stagger: 0.05,
+                onComplete: () => {
+                    projects.forEach(project => {
+                        if (category === 'all' || project.getAttribute('data-category') === category) {
+                            project.style.display = 'block';
+                        } else {
+                            project.style.display = 'none';
+                        }
+                    });
+
+                    gsap.to(projects, {
+                        opacity: 1,
+                        scale: 1,
+                        duration: 0.5,
+                        stagger: 0.1,
+                        ease: 'power2.out'
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>
